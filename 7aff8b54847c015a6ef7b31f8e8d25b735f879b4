@@ -1,0 +1,12 @@
+TDX-78221 dependency-check notes for canvas-api
+
+Plugin: dependency-check-maven 13.0.0, suppression file dependency-check-suppressions.xml at the repo root.
+Scan: local run 2026-12-09 against the NVD data cached in ~/.m2 (no update), OSS Index, RetireJS and node/yarn audit off.
+
+Suppressed (clear CPE false positives):
+- none
+
+Remaining findings (3 vulnerable dependencies, not suppressed; most are outdated libraries that need upgrades):
+- gson-2.3.jar: 1 CVEs, max CVSS 7.5 (CVE-2022-25647)
+- guava-30.1-jre.jar: 2 CVEs, max CVSS 7.1 (CVE-2023-2976, CVE-2020-8908)
+- commons-lang3-3.4.jar: 1 CVEs, max CVSS 5.3 (CVE-2025-48924)
