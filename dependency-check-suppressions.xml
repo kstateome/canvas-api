@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  OWASP dependency-check suppressions.
+  Only clear false positives (wrong CPE match or a CVE whose affected version
+  range excludes the version in use) belong here. Real findings must be fixed
+  or tracked, not suppressed. Every entry needs a note explaining why.
+-->
+<suppressions xmlns="https://jeremylong.github.io/DependencyCheck/dependency-suppression.1.3.xsd">
+</suppressions>
