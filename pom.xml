@@ -64,10 +64,23 @@
         <artifactId>dependency-check-maven</artifactId>
         <version>13.0.0</version>
         <configuration>
+          <failOnError>false</failOnError>
+          <!-- Uncomment to fail the build on CVEs with a CVSS score of 8.0 or higher. -->
+          <!-- <failBuildOnCVSS>8</failBuildOnCVSS> -->
+          <nvdApiKey>${nvd.api.key}</nvdApiKey>
+          <ossIndexAnalyzerEnabled>false</ossIndexAnalyzerEnabled>
             <suppressionFiles>
                 <suppressionFile>${maven.multiModuleProjectDirectory}/dependency-check-suppressions.xml</suppressionFile>
             </suppressionFiles>
         </configuration>
+        <executions>
+          <execution>
+            <phase>compile</phase>
+            <goals>
+              <goal>check</goal>
+            </goals>
+          </execution>
+        </executions>
       </plugin>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
