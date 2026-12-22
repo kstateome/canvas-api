@@ -68,7 +68,7 @@
           <!-- Uncomment to fail the build on CVEs with a CVSS score of 8.0 or higher. -->
           <!-- <failBuildOnCVSS>8</failBuildOnCVSS> -->
           <nvdApiKey>${nvd.api.key}</nvdApiKey>
-          <ossIndexAnalyzerEnabled>false</ossIndexAnalyzerEnabled>
+          <ossIndexServerId>ossindex</ossIndexServerId>
             <suppressionFiles>
                 <suppressionFile>${maven.multiModuleProjectDirectory}/dependency-check-suppressions.xml</suppressionFile>
             </suppressionFiles>
