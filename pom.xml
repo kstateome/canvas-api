@@ -2,6 +2,13 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
 
+  <parent>
+    <groupId>edu.ksu.ome</groupId>
+    <artifactId>ome-parent-pom</artifactId>
+    <version>1.0.10</version>
+    <relativePath/>
+  </parent>
+
   <groupId>edu.ksu.canvas</groupId>
   <artifactId>canvas-api</artifactId>
   <version>2.1.0-SNAPSHOT</version>
@@ -24,6 +31,8 @@
     <url>http://ome.ksu.edu/</url>
   </organization>
   <properties>
+    <!-- Uncomment to fail the build on CVEs with a CVSS score of 8.0 or higher. -->
+    <!-- <dependency-check.failBuildOnCVSS>8</dependency-check.failBuildOnCVSS> -->
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
   </properties>
 
@@ -59,29 +68,6 @@
 
   <build>
     <plugins>
-      <plugin>
-        <groupId>org.owasp</groupId>
-        <artifactId>dependency-check-maven</artifactId>
-        <version>13.0.0</version>
-        <configuration>
-          <failOnError>false</failOnError>
-          <!-- Uncomment to fail the build on CVEs with a CVSS score of 8.0 or higher. -->
-          <!-- <failBuildOnCVSS>8</failBuildOnCVSS> -->
-          <nvdApiKey>${nvd.api.key}</nvdApiKey>
-          <ossIndexServerId>ossindex</ossIndexServerId>
-            <suppressionFiles>
-                <suppressionFile>${maven.multiModuleProjectDirectory}/dependency-check-suppressions.xml</suppressionFile>
-            </suppressionFiles>
-        </configuration>
-        <executions>
-          <execution>
-            <phase>compile</phase>
-            <goals>
-              <goal>check</goal>
-            </goals>
-          </execution>
-        </executions>
-      </plugin>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-compiler-plugin</artifactId>
@@ -449,12 +435,6 @@
       <plugin>
         <groupId>org.owasp</groupId>
         <artifactId>dependency-check-maven</artifactId>
-        <version>13.0.0</version>
-        <configuration>
-            <suppressionFiles>
-                <suppressionFile>${maven.multiModuleProjectDirectory}/dependency-check-suppressions.xml</suppressionFile>
-            </suppressionFiles>
-        </configuration>
         <reportSets>
           <reportSet>
             <id>aggregate</id>
