@@ -62,7 +62,25 @@
       <plugin>
         <groupId>org.owasp</groupId>
         <artifactId>dependency-check-maven</artifactId>
-        <version>6.1.5</version>
+        <version>13.0.0</version>
+        <configuration>
+          <failOnError>false</failOnError>
+          <!-- Uncomment to fail the build on CVEs with a CVSS score of 8.0 or higher. -->
+          <!-- <failBuildOnCVSS>8</failBuildOnCVSS> -->
+          <nvdApiKey>${nvd.api.key}</nvdApiKey>
+          <ossIndexServerId>ossindex</ossIndexServerId>
+            <suppressionFiles>
+                <suppressionFile>${maven.multiModuleProjectDirectory}/dependency-check-suppressions.xml</suppressionFile>
+            </suppressionFiles>
+        </configuration>
+        <executions>
+          <execution>
+            <phase>compile</phase>
+            <goals>
+              <goal>check</goal>
+            </goals>
+          </execution>
+        </executions>
       </plugin>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
@@ -431,7 +449,12 @@
       <plugin>
         <groupId>org.owasp</groupId>
         <artifactId>dependency-check-maven</artifactId>
-        <version>6.1.5</version>
+        <version>13.0.0</version>
+        <configuration>
+            <suppressionFiles>
+                <suppressionFile>${maven.multiModuleProjectDirectory}/dependency-check-suppressions.xml</suppressionFile>
+            </suppressionFiles>
+        </configuration>
         <reportSets>
           <reportSet>
             <id>aggregate</id>
